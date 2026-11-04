@@ -36,6 +36,7 @@ import materialesRoutes from './routes/materiales.js';
 import encuestaRoutes from './routes/encuesta.js';
 import metricasRoutes from './routes/metricas.js';
 import correosRoutes from './routes/correos.js';
+import resenasRoutes from './routes/resenas.js';
 import { procesarSecuencia } from './services/secuencia-correos.js';
 import directorioRoutes from './routes/directorio.js';
 
@@ -77,6 +78,7 @@ app.use('/api/materiales', materialesRoutes);
 app.use('/api/encuesta', encuestaRoutes);
 app.use('/api/metricas', metricasRoutes);
 app.use('/api/correos', correosRoutes);
+app.use('/api/resenas', resenasRoutes);
 app.use('/api/directorio', directorioRoutes);
 app.use('/api/regalo-bienvenida', regaloRoutes);
 app.use('/api/biblioteca', bibliotecaRoutes);
