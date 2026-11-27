@@ -20,7 +20,7 @@ import { syncNewsData } from '../services/news.js';
 const router = express.Router();
 
 // Emails con permiso de administrar miembros (igual que ADMINS de vip-auth)
-const ADMIN_EMAILS = [
+export const ADMIN_EMAILS = [
   'teccapitalweb@gmail.com'
 ];
 

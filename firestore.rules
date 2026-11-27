@@ -167,6 +167,12 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // Soporte privado: solo el Admin SDK del webhook (routes/soporte.js).
+    match /support_conversations/{uid} {
+      allow read, write: if false;
+      match /{document=**} { allow read, write: if false; }
+    }
+
     // Directorio VIP (tarjetas profesionales de miembros).
     match /directorio/{uid} {
       allow read: if request.auth != null;

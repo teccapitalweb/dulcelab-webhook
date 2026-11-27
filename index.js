@@ -39,6 +39,7 @@ import correosRoutes from './routes/correos.js';
 import resenasRoutes from './routes/resenas.js';
 import { procesarSecuencia } from './services/secuencia-correos.js';
 import directorioRoutes from './routes/directorio.js';
+import { installSoporte } from './routes/soporte.js';
 
 // Cron
 import { syncNewsData } from './services/news.js';
@@ -80,6 +81,8 @@ app.use('/api/metricas', metricasRoutes);
 app.use('/api/correos', correosRoutes);
 app.use('/api/resenas', resenasRoutes);
 app.use('/api/directorio', directorioRoutes);
+// Soporte privado miembro ↔ administración (/support/me..., /admin/support/...)
+installSoporte(app);
 app.use('/api/regalo-bienvenida', regaloRoutes);
 app.use('/api/biblioteca', bibliotecaRoutes);
 app.use('/certificados', certificadosRoutes);
@@ -121,5 +124,7 @@ app.listen(env.port, () => {
   console.log('     GET  /noticias/sync?secret=         · cron manual');
   console.log('     GET  /noticias/lista?limite=         · lista pública (admin + panel)');
   console.log('     GET  /test-correo?to=               · prueba de correo');
+  console.log('     GET  /support/me · PATCH · POST /support/me/messages   · soporte privado (miembro)');
+  console.log('     GET  /admin/support/conversations   · buzón privado (admin)');
   console.log('     GET  /health                        · health check');
 });
